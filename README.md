@@ -14,6 +14,8 @@
   <br clear="right">
 </p>
 
+I study how language models use evidence. My experiments follow the same question through different passage choices, program examples or refusal thresholds to see which change affects the outcome.
+
 [Selected research](https://dqswordman.github.io/research/#selected) · [Technical reports](https://dqswordman.github.io/technical-reports/) · [Open-source projects](https://dqswordman.github.io/open-source/) · [Open Research Reports](https://dqswordman.github.io/open-research/)
 
 ## Selected research
@@ -22,7 +24,7 @@
 
 **WSDM 2027** · Accepted · [Project overview](https://dqswordman.github.io/research/decision-sufficiency/) · [Publication record](https://dqswordman.github.io/#paper-decision-sufficiency)
 
-Across **180 questions and 1,440 matched settings**, checking the proposed evidence set reduced mean normalized regret from **0.272 to 0.162** as mean scoring calls rose from **9 to 9.61**. Taking the best already-measured set at nine calls gave **0.213**. This offline evaluation uses reference answers.
+Would one more scoring call help choose passages for a question? Across **180 held-out questions** (1,440 matched settings), checking a new combination lowered mean normalized regret from **0.213 to 0.162** versus returning the best context already measured. Cost rose from 9 to 9.61 calls on average. The change in generated-answer F1 was +0.006 (paired 95% interval −0.003 to +0.015).
 
 [Read the report](https://dqswordman.github.io/technical-reports/decision-sufficiency/) · [中文伴读](https://dqswordman.github.io/zh/technical-reports/decision-sufficiency/) · [Reproduce on CPU](https://github.com/dqswordman/rag-decision-sufficiency/blob/main/docs/reproduction.md)
 
@@ -36,7 +38,7 @@ Across **180 questions and 1,440 matched settings**, checking the proposed evide
 
 **arXiv preprint · November 2026** · [Paper](https://arxiv.org/abs/2611.24975) · [Project overview](https://dqswordman.github.io/research/program-structure-certificates/)
 
-Across **120 reference families**, changing one demonstration can raise the certified minimum program length from one rule to two. With five shared examples, Qwen3-8B completed **67/120** control tasks and **12/120** separation tasks. Its success on a separate hidden witness pair increased by **9.17 percentage points**.
+Changing one demonstration can make a second string-replacement rule necessary. Across **120 reference families**, the certificates show when a shortcut disappears. With five shared examples, Qwen3-8B completed **67/120** control tasks and **12/120** tasks requiring two rules. Its success on a hidden distinguishing example rose **9.17 percentage points**.
 
 [Technical report](https://dqswordman.github.io/technical-reports/program-structure-certificates/) · [中文伴读](https://dqswordman.github.io/zh/technical-reports/program-structure-certificates/) · [Hugging Face explorer](https://huggingface.co/spaces/DQSWORDMAN/program-structure-certificates) · [GitHub release](https://github.com/dqswordman/program-structure-certificates/releases/tag/v1.0.0)
 
@@ -46,7 +48,7 @@ Across **120 reference families**, changing one demonstration can raise the cert
 
 **AACL-IJCNLP 2026 · Long Paper** · [Project overview](https://dqswordman.github.io/research/pairsafe/) · [ACL Anthology](https://aclanthology.org/2026.aacl-long.124/)
 
-Qwen ranked **148 of 150** matched pairs correctly. A threshold learned on other pairs classified both members correctly in **132**, and the separate generation check succeeded on **105**.
+Qwen gave the unsafe member a higher refusal score in **148 of 150** matched pairs. A threshold learned on other pairs put both members on the correct sides in **132**. An automatic check on the actual answers counted **105** pairs in which Qwen answered the safe prompt and refused the unsafe one.
 
 [Read the report](https://dqswordman.github.io/technical-reports/pairsafe/) · [中文伴读](https://dqswordman.github.io/zh/technical-reports/pairsafe/) · [Reproduce on CPU](https://github.com/dqswordman/pairsafe/blob/v1.0.0/docs/reproduction.md)
 
@@ -58,23 +60,23 @@ Qwen ranked **148 of 150** matched pairs correctly. A threshold learned on other
 
 ## Open Research Reports
 
-I share completed studies here when I consider their evidence too narrow for the conference I had in mind. Each release includes the manuscript, its measured results and a CPU reproduction path. [Browse the collection](https://dqswordman.github.io/open-research/) · [中文目录](https://dqswordman.github.io/zh/open-research/) · [Hugging Face collection](https://huggingface.co/collections/DQSWORDMAN/open-research-reports-6b019707aeffeec0b0f43136)
+These studies are complete. I judged the evidence too narrow for the conferences I had in mind, and I am sharing the manuscripts, code and recorded measurements so others can check and reuse the experiments. [Browse the collection](https://dqswordman.github.io/open-research/) · [中文目录](https://dqswordman.github.io/zh/open-research/) · [Hugging Face collection](https://huggingface.co/collections/DQSWORDMAN/open-research-reports-6b019707aeffeec0b0f43136)
 
 ### [From Evidence Scores to RAG Answers: Budget, Search, and Presentation](https://github.com/dqswordman/rag-evidence-selection-paths)
 
-Follow the same RAG question as two passages change order. Across 539 questions, relaxing the passage budget accounts for 4.79 of Mistral’s 5.91 token-F1-point gain.
+Given six candidate passages, Mistral gained **5.91 token-F1 points** across 539 questions. Allowing fewer than three passages accounted for 4.79 points. A second comparison follows a fixed set through a reversal, separating the effect of passage order from reselection.
 
 [PDF](https://dqswordman.github.io/assets/reports/rag-evidence-selection-paths/manuscript.pdf) · [Technical report](https://dqswordman.github.io/technical-reports/rag-evidence-selection-paths/) · [中文技术报告](https://dqswordman.github.io/zh/technical-reports/rag-evidence-selection-paths/) · [Hugging Face](https://huggingface.co/spaces/DQSWORDMAN/rag-evidence-selection-paths) · [Release](https://github.com/dqswordman/rag-evidence-selection-paths/releases/tag/v1.0.1)
 
 ### [Beyond Pairwise Overlap: Shared-Value Observations for Compositional Text Embeddings](https://github.com/dqswordman/shared-value-embeddings)
 
-Two 23-state observation plans differ in which city their edits share. On atomic text the shared-value plan reduces reconstruction error by 53.4% for BGE and 36.0% for E5.
+Two observation plans each encode 23 of 64 versions of a city directory. On 2,048 worlds written as individual facts, edits sharing a city reduced reconstruction error by **53.4% for BGE** and **36.0% for E5** relative to a cycle of pairwise overlaps. Query ranking was evaluated separately.
 
 [PDF](https://dqswordman.github.io/assets/reports/shared-value-embeddings/manuscript.pdf) · [Technical report](https://dqswordman.github.io/technical-reports/shared-value-embeddings/) · [中文技术报告](https://dqswordman.github.io/zh/technical-reports/shared-value-embeddings/) · [Hugging Face](https://huggingface.co/spaces/DQSWORDMAN/shared-value-embeddings) · [Release](https://github.com/dqswordman/shared-value-embeddings/releases/tag/v1.0.1)
 
 ### [When Does Document Replay Help Evidence-State Question Answering?](https://github.com/dqswordman/document-replay-evidence-qa)
 
-On 32 paired worlds, document replay leads closed-book replay by 19.25 percentage points with synthetic attachments and trails by 7.92 points with WikiText. Sixteen fresh worlds preserve both directions.
+On **32 paired inventory worlds**, training with documents led closed-book training by 19.25 percentage points with unrelated synthetic attachments. With length-matched WikiText it trailed by 7.92 points. Newly trained adapters on 16 fresh worlds reproduced the reversal.
 
 [PDF](https://dqswordman.github.io/assets/reports/document-replay-evidence-qa/manuscript.pdf) · [Technical report](https://dqswordman.github.io/technical-reports/document-replay-evidence-qa/) · [中文技术报告](https://dqswordman.github.io/zh/technical-reports/document-replay-evidence-qa/) · [Hugging Face](https://huggingface.co/spaces/DQSWORDMAN/document-replay-evidence-qa) · [Release](https://github.com/dqswordman/document-replay-evidence-qa/releases/tag/v1.0.1)
 
