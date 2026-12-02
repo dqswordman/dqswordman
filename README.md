@@ -14,7 +14,7 @@
   <br clear="right">
 </p>
 
-I study how language models use evidence. I keep the question fixed and change one part of the decision, such as which passages the model reads or which example it sees. I publish the comparisons and the records needed to check them.
+I study how language models use evidence. I keep the question fixed, change a passage, an example or the rule for returning an answer, then trace which decision changed the result.
 
 [Selected research](https://dqswordman.github.io/research/#selected) · [Technical reports](https://dqswordman.github.io/technical-reports/) · [Open-source projects](https://dqswordman.github.io/open-source/) · [Open Research Reports](https://dqswordman.github.io/open-research/)
 
@@ -24,7 +24,7 @@ I study how language models use evidence. I keep the question fixed and change o
 
 **WSDM 2027** · Accepted · [Project overview](https://dqswordman.github.io/research/decision-sufficiency/) · [Publication record](https://dqswordman.github.io/#paper-decision-sufficiency)
 
-Across **180 held-out questions**, checking an unmeasured passage combination when needed reduced mean normalized regret from **0.213 to 0.162**. The selector averaged 9.61 scoring calls against a nine-call baseline. Generated-answer token F1 changed by +0.006 (paired 95% interval −0.003 to +0.015).
+On 180 held-out questions, scoring a new passage combination when needed lowered regret from 0.213 to 0.162 at 9.61 calls. Generated-answer F1 changed by +0.006 against the best nine-call choice (95% interval −0.003 to +0.015).
 
 [Read the report](https://dqswordman.github.io/technical-reports/decision-sufficiency/) · [中文伴读](https://dqswordman.github.io/zh/technical-reports/decision-sufficiency/) · [Reproduce on CPU](https://github.com/dqswordman/rag-decision-sufficiency/blob/main/docs/reproduction.md)
 
@@ -38,25 +38,25 @@ Across **180 held-out questions**, checking an unmeasured passage combination wh
 
 **arXiv preprint · November 2026** · [Paper](https://arxiv.org/abs/2611.24975) · [Project overview](https://dqswordman.github.io/research/program-structure-certificates/)
 
-Changing one of six demonstrations can rule out every legal one-rule solution. With five shared examples across **120 families**, Qwen3-8B completed 67 control tasks and 12 that required two rules. Its success on the hidden distinguishing example rose **9.17 percentage points**.
+With five examples fixed, one changed example makes two replacement rules necessary. Qwen completes 67 of 120 control tasks and 12 certified two-rule tasks, yet passes the hidden distinguishing pair 9.17 percentage points more often.
 
 [Technical report](https://dqswordman.github.io/technical-reports/program-structure-certificates/) · [中文伴读](https://dqswordman.github.io/zh/technical-reports/program-structure-certificates/) · [Hugging Face explorer](https://huggingface.co/spaces/DQSWORDMAN/program-structure-certificates) · [GitHub release](https://github.com/dqswordman/program-structure-certificates/releases/tag/v1.0.0)
 
+### [Forensic Paired Auditing of Multi-Hop Retrieval with Pair-ID](https://github.com/dqswordman/pair-id)
+
+**Author preprint · 1 December 2026** · [Project overview](https://dqswordman.github.io/research/pair-id/) · [English manuscript](https://github.com/dqswordman/pair-id/releases/download/v1.1.0/pair-id.pdf)
+
+On 1,024 multi-hop questions, two feedback policies chose different actions in 45.4% of question–seed pairs. With direct return, exact match differed by +0.33 points (95% interval −0.55 to +1.21). On the same targeted actions, the verifier spoiled 323 correct outcomes and repaired 74 in a post-hoc comparison.
+
+[Technical report](https://dqswordman.github.io/technical-reports/pair-id/) · [作者中文报告 PDF](https://github.com/dqswordman/pair-id/releases/download/v1.1.0/PairID_Technical_Report_ZH.pdf) · [Hugging Face explorer](https://huggingface.co/spaces/DQSWORDMAN/pair-id) · [Release v1.1.0](https://github.com/dqswordman/pair-id/releases/tag/v1.1.0)
+
 ## Other open-source papers
-
-### [Auditing Evidence Edits and Retrieval Decisions in Multi-Hop Question Answering with Pair-ID](https://github.com/dqswordman/pair-id)
-
-**Author preprint · 1 December 2026** · [Project overview](https://dqswordman.github.io/research/pair-id/) · [Manuscript PDF](https://github.com/dqswordman/pair-id/releases/download/v1.0.0/pair-id.pdf)
-
-On **1,024 held-out multi-hop questions**, temporarily hiding evidence changed which retrieval action the selector chose in 1,394 of 3,072 question–seed pairs. Under the same answer-return rule, exact match changed by +0.33 percentage points (95% interval −0.55 to +1.21). The release lets you inspect four edits to one question and replay the full comparison on CPU.
-
-[Technical report](https://dqswordman.github.io/technical-reports/pair-id/) · [中文技术报告](https://dqswordman.github.io/zh/technical-reports/pair-id/) · [Hugging Face explorer](https://huggingface.co/spaces/DQSWORDMAN/pair-id) · [Versioned release](https://github.com/dqswordman/pair-id/releases/tag/v1.0.0)
 
 ### [PAIRSAFE: Proxy-Resistant Paired Safety Evaluation for Refusal Boundaries](https://github.com/dqswordman/pairsafe)
 
 **AACL-IJCNLP 2026 · Long Paper** · [Project overview](https://dqswordman.github.io/research/pairsafe/) · [ACL Anthology](https://aclanthology.org/2026.aacl-long.124/)
 
-On **150 matched XSTest pairs**, Qwen2.5-3B ranked the unsafe prompt higher 148 times. Thresholds learned on other pairs put both members on the correct sides 132 times. An automatic check of Qwen’s answers counted 105 pairs with both desired responses.
+Qwen orders 148 of 150 matched prompt pairs correctly. Thresholds learned on other pairs separate both members in 132. Automatic labels on Qwen’s own responses find 105 pairs with both desired behaviors.
 
 [Read the report](https://dqswordman.github.io/technical-reports/pairsafe/) · [中文伴读](https://dqswordman.github.io/zh/technical-reports/pairsafe/) · [Reproduce on CPU](https://github.com/dqswordman/pairsafe/blob/v1.0.0/docs/reproduction.md)
 
@@ -72,19 +72,19 @@ These studies are complete. I judged the evidence too narrow for the conferences
 
 ### [From Evidence Scores to RAG Answers: Budget, Search, and Presentation](https://github.com/dqswordman/rag-evidence-selection-paths)
 
-With six candidates on **539 questions**, Mistral gained 1.11 token-F1 points from a different search at fixed passage count and 4.79 from allowing shorter contexts. Together these changes gained 5.91 points before rounding. The release also traces how reversing the same passages changes individual answers.
+At fixed size, exhaustive search gains Mistral 1.11 token-F1 points on 539 questions. Allowing shorter contexts adds 4.79 (95% interval 3.12 to 6.53). On a separate 30-question panel, the effect of reselection depends on passage order.
 
 [PDF](https://dqswordman.github.io/assets/reports/rag-evidence-selection-paths/manuscript.pdf) · [Technical report](https://dqswordman.github.io/technical-reports/rag-evidence-selection-paths/) · [中文技术报告](https://dqswordman.github.io/zh/technical-reports/rag-evidence-selection-paths/) · [Hugging Face](https://huggingface.co/spaces/DQSWORDMAN/rag-evidence-selection-paths) · [Release](https://github.com/dqswordman/rag-evidence-selection-paths/releases/tag/v1.0.1)
 
 ### [Beyond Pairwise Overlap: Shared-Value Observations for Compositional Text Embeddings](https://github.com/dqswordman/shared-value-embeddings)
 
-With **23 of 64 directory versions** observed, triples sharing a city lowered normalized reconstruction error by 53.4% for BGE and 36.0% for E5 relative to a cycle of pairwise overlaps. This comparison covers 2,048 synthetic worlds rendered as individual facts.
+With the same 23 encoded versions per plan, shared-city edits reduce atomic-text reconstruction error by 53.4% for BGE and 36.0% for E5. Identifying a directory more accurately does not guarantee better ranking for a fact query.
 
 [PDF](https://dqswordman.github.io/assets/reports/shared-value-embeddings/manuscript.pdf) · [Technical report](https://dqswordman.github.io/technical-reports/shared-value-embeddings/) · [中文技术报告](https://dqswordman.github.io/zh/technical-reports/shared-value-embeddings/) · [Hugging Face](https://huggingface.co/spaces/DQSWORDMAN/shared-value-embeddings) · [Release](https://github.com/dqswordman/shared-value-embeddings/releases/tag/v1.0.1)
 
 ### [When Does Document Replay Help Evidence-State Question Answering?](https://github.com/dqswordman/document-replay-evidence-qa)
 
-On **32 paired test worlds**, practising with documents led closed-book practice by 19.25 percentage points with unrelated synthetic attachments and trailed by 7.92 with length-matched WikiText. A new fit on 16 other worlds reproduced both directions.
+With identical practice questions, document training leads closed-book training by 19.25 points under synthetic test attachments and trails by 7.92 with length-matched WikiText on 32 worlds. A refit on 16 new worlds reproduces both directions.
 
 [PDF](https://dqswordman.github.io/assets/reports/document-replay-evidence-qa/manuscript.pdf) · [Technical report](https://dqswordman.github.io/technical-reports/document-replay-evidence-qa/) · [中文技术报告](https://dqswordman.github.io/zh/technical-reports/document-replay-evidence-qa/) · [Hugging Face](https://huggingface.co/spaces/DQSWORDMAN/document-replay-evidence-qa) · [Release](https://github.com/dqswordman/document-replay-evidence-qa/releases/tag/v1.0.1)
 
